@@ -2,6 +2,7 @@ import gradio as gr
 import json
 import re
 import requests
+import statistics
 from bs4 import BeautifulSoup
 
 def get_player_html(player_url):
@@ -32,6 +33,14 @@ def extract_shot_data(html_content, num_matches=5):
     if not html_content or html_content.startswith("❌"):
         return "❌ Não foi possível obter dados do jogador"
     
+    # Extract player name from HTML
+    player_name = "Jogador"
+    soup = BeautifulSoup(html_content, 'html.parser')
+    title_tag = soup.find('title')
+    if title_tag:
+        title_text = title_tag.get_text()
+        player_name = title_text.split(" | ")[0]
+    
     matches_match = re.search(r'var matchesData\s*=\s*JSON\.parse\(\'([^\']+)\'\)', html_content)
     
     if not matches_match:
@@ -49,6 +58,7 @@ def extract_shot_data(html_content, num_matches=5):
         
         result = f"🎯 CHUTES NAS ÚLTIMAS {num_matches} PARTIDAS\n"
         result += "=" * 50 + "\n\n"
+        result += f"👤 Jogador: {player_name}\n"
         result += f"📊 Total de partidas disponíveis: {len(matches_data)}\n"
         result += f"📊 Mostrando as últimas {num_matches} partidas:\n\n"
         
@@ -75,12 +85,17 @@ def extract_shot_data(html_content, num_matches=5):
             result += f"  • Gols: {goals}\n"
             result += f"  • xG: {xg:.2f}\n\n"
         
+        # Calculate standard deviation for shots
+        shots_list = [int(match.get('shots', 0)) for match in last_n_matches]
+        shots_std = statistics.stdev(shots_list) if len(shots_list) > 1 else 0
+        
         result += f"📈 ESTATÍSTICAS DAS ÚLTIMAS {num_matches} PARTIDAS:\n"
         result += "-" * 40 + "\n"
         result += f"Total de chutes: {total_shots}\n"
         result += f"Total de gols: {total_goals}\n"
         result += f"Total xG: {total_xg:.2f}\n"
         result += f"Média de chutes por partida: {total_shots/num_matches:.1f}\n"
+        result += f"Desvio padrão de chutes: {shots_std:.1f}\n"
         result += f"Média de gols por partida: {total_goals/num_matches:.2f}\n"
         result += f"Média xG por partida: {total_xg/num_matches:.2f}\n"
         
@@ -214,9 +229,9 @@ def create_interface():
                         gr.Markdown("### 📋 Exemplos de Jogadores:")
                         gr.Markdown("""
                         - **Raphinha:** https://understat.com/player/8026
-                        - **Vini Jr:** https://understat.com/player/12294
-                        - **Haaland:** https://understat.com/player/4180
-                        - **Mbappé:** https://understat.com/player/3187
+                        - **Vini Jr:** https://understat.com/player/7008
+                        - **Haaland:** https://understat.com/player/8260
+                        - **Mbappé:** https://understat.com/player/3423
                         """)
                 
                 player_output = gr.Textbox(
