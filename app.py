@@ -137,11 +137,20 @@ def extract_team_shots_data(html_content):
             except (ValueError, TypeError):
                 continue
         
-        players_with_shots.sort(key=lambda x: x['shots'], reverse=True)
+        # Calculate shots per game average for each player
+        for player in players_with_shots:
+            if player['games'] > 0:
+                player['shots_per_game'] = player['shots'] / player['games']
+            else:
+                player['shots_per_game'] = 0
         
-        result = f"⚽ CHUTES POR JOGADOR (ORDENADOS)\n"
+        # Sort by shots per game average (highest to lowest)
+        players_with_shots.sort(key=lambda x: x['shots_per_game'], reverse=True)
+        
+        result = f"⚽ CHUTES POR JOGADOR (ORDENADOS POR MÉDIA)\n"
         result += "=" * 50 + "\n\n"
-        result += f"📊 Total de jogadores com chutes: {len(players_with_shots)}\n\n"
+        result += f"📊 Total de jogadores com chutes: {len(players_with_shots)}\n"
+        result += f"📊 Ordenação: Média de chutes por jogo (maior → menor)\n\n"
         
         for i, player in enumerate(players_with_shots, 1):
             result += f"{i:2d}. {player['name']}\n"
@@ -150,10 +159,7 @@ def extract_team_shots_data(html_content):
             result += f"    • Gols: {player['goals']}\n"
             result += f"    • xG: {player['xg']:.2f}\n"
             result += f"    • Jogos: {player['games']}\n"
-            if player['games'] > 0:
-                result += f"    • Média chutes/jogo: {player['shots']/player['games']:.1f}\n"
-            else:
-                result += f"    • Média chutes/jogo: N/A\n"
+            result += f"    • Média chutes/jogo: {player['shots_per_game']:.1f}\n"
             result += "\n"
         
         total_shots = sum(p['shots'] for p in players_with_shots)
