@@ -3,6 +3,9 @@ import json
 import re
 import requests
 import statistics
+import matplotlib.pyplot as plt
+import matplotlib
+matplotlib.use('Agg')  # Use non-interactive backend
 from bs4 import BeautifulSoup
 
 def get_player_html(player_url):
@@ -99,10 +102,65 @@ def extract_shot_data(html_content, num_matches=5):
         result += f"Média de gols por partida: {total_goals/num_matches:.2f}\n"
         result += f"Média xG por partida: {total_xg/num_matches:.2f}\n"
         
-        return result
+        # Create visualization
+        try:
+            fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))
+            
+            # Plot 1: Shots per match with standard deviation
+            matches_labels = [f"Jogo {i+1}" for i in range(len(last_n_matches))]
+            shots_values = [int(match.get('shots', 0)) for match in last_n_matches]
+            
+            ax1.bar(matches_labels, shots_values, color='skyblue', alpha=0.7)
+            ax1.axhline(y=total_shots/num_matches, color='red', linestyle='--', 
+                       label=f'Média: {total_shots/num_matches:.1f}')
+            ax1.fill_between(range(len(matches_labels)), 
+                           [total_shots/num_matches - shots_std] * len(matches_labels),
+                           [total_shots/num_matches + shots_std] * len(matches_labels),
+                           alpha=0.3, color='red', label=f'±1 Desvio Padrão: {shots_std:.1f}')
+            
+            ax1.set_title(f'Chutes por Partida - {player_name}', fontsize=12, fontweight='bold')
+            ax1.set_ylabel('Número de Chutes')
+            ax1.set_xlabel('Partidas')
+            ax1.legend()
+            ax1.grid(True, alpha=0.3)
+            
+            # Plot 2: Goals vs xG comparison
+            goals_values = [int(match.get('goals', 0)) for match in last_n_matches]
+            xg_values = [float(match.get('xG', 0)) for match in last_n_matches]
+            
+            x = range(len(matches_labels))
+            width = 0.35
+            
+            ax2.bar([i - width/2 for i in x], goals_values, width, label='Gols', color='green', alpha=0.7)
+            ax2.bar([i + width/2 for i in x], xg_values, width, label='xG', color='orange', alpha=0.7)
+            
+            ax2.set_title(f'Gols vs xG por Partida - {player_name}', fontsize=12, fontweight='bold')
+            ax2.set_ylabel('Valor')
+            ax2.set_xlabel('Partidas')
+            ax2.set_xticks(x)
+            ax2.set_xticklabels(matches_labels)
+            ax2.legend()
+            ax2.grid(True, alpha=0.3)
+            
+            plt.tight_layout()
+            
+            # Save plot to a temporary file
+            import tempfile
+            import os
+            with tempfile.NamedTemporaryFile(delete=False, suffix='.png') as tmpfile:
+                plt.savefig(tmpfile.name, dpi=300, bbox_inches='tight')
+                plot_path = tmpfile.name
+            
+            plt.close()
+            
+            return result, plot_path
+            
+        except Exception as e:
+            plt.close()
+            return result, None
         
     except Exception as e:
-        return f"❌ Erro ao processar dados: {e}"
+        return f"❌ Erro ao processar dados: {e}", None
 
 def extract_team_shots_data(html_content):
     if not html_content or html_content.startswith("❌"):
@@ -189,9 +247,9 @@ def analyze_player(player_url, num_matches):
         return "❌ Número de partidas deve estar entre 1 e 50"
     
     html_content = get_player_html(player_url)
-    result = extract_shot_data(html_content, num_matches)
+    result, plot_path = extract_shot_data(html_content, num_matches)
     
-    return result
+    return result, plot_path
 
 def analyze_team(team_url):
     if not team_url:
@@ -240,17 +298,22 @@ def create_interface():
                         - **Mbappé:** https://understat.com/player/3423
                         """)
                 
-                player_output = gr.Textbox(
-                    label="Resultado da Análise",
-                    lines=20,
-                    max_lines=30,
-                    interactive=False
-                )
+                with gr.Row():
+                    player_output = gr.Textbox(
+                        label="Resultado da Análise",
+                        lines=20,
+                        max_lines=30,
+                        interactive=False
+                    )
+                    player_plot = gr.Image(
+                        label="Gráfico de Estatísticas",
+                        visible=True
+                    )
                 
                 analyze_player_btn.click(
                     fn=analyze_player,
                     inputs=[player_url_input, player_matches_slider],
-                    outputs=player_output
+                    outputs=[player_output, player_plot]
                 )
             
             with gr.TabItem("🏟️ Análise de Time"):
