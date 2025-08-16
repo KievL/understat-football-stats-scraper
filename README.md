@@ -8,11 +8,15 @@ Web application for analyzing player and team statistics from Understat, extract
 - Extracts data from the last N matches of any player
 - Shows shots, goals, and xG per match
 - Calculates averages and general statistics
+- **NEW**: Displays player name automatically extracted from the page
+- **NEW**: Calculates and shows standard deviation of shots
+- **NEW**: Interactive visual charts with shot patterns and goals vs xG comparison
 
 ### 🏟️ Team Analysis
-- Lists all team players ordered by shots
+- Lists all team players ordered by shots per game average
 - Shows individual statistics for each player
 - Calculates team totals and averages
+- **NEW**: Improved sorting by shots per game (highest to lowest)
 
 ## 🐳 Running with Docker
 
@@ -70,8 +74,8 @@ python app.py
 ## 📁 Project Structure
 
 ```
-├── app.py                 # Main Gradio interface
-├── requirements.txt       # Python dependencies
+├── app.py                 # Main Gradio interface with visualizations
+├── requirements.txt       # Python dependencies (including matplotlib)
 ├── Dockerfile            # Docker configuration
 ├── docker-compose.yml    # Docker orchestration
 ├── .dockerignore        # Files ignored by Docker
@@ -84,6 +88,8 @@ python app.py
 - **Gradio** - Web interface
 - **Requests** - HTTP requests
 - **BeautifulSoup** - HTML parsing
+- **Matplotlib** - Data visualization and charts
+- **Statistics** - Statistical calculations (standard deviation)
 - **Docker** - Containerization
 
 ## 📊 Extracted Data
@@ -93,12 +99,16 @@ python app.py
 - Goals scored
 - Expected Goals (xG)
 - Averages per match
+- **Standard deviation of shots** - Shows consistency in shooting patterns
+- **Player name** - Automatically extracted and displayed
+- **Visual charts** - Interactive graphs showing shot patterns and goals vs xG
 
 ### For Teams
-- Player ranking by shots
+- Player ranking by shots per game average
 - Individual statistics
 - Team totals
 - Averages per player
+- **Improved sorting** - Players ordered by shots per game (most active first)
 
 ## 🛠️ Development
 
@@ -114,6 +124,17 @@ docker-compose up --build
 pip install -r requirements.txt
 python app.py
 ```
+
+## 🆕 Latest Updates
+
+### Version 2.0 Features
+- **Player Name Display**: Automatically extracts and shows player names
+- **Statistical Analysis**: Added standard deviation calculation for shot consistency
+- **Visual Charts**: Interactive matplotlib graphs showing:
+  - Shot patterns with mean and standard deviation bands
+  - Goals vs Expected Goals (xG) comparison
+- **Improved Team Analysis**: Better sorting by shots per game average
+- **Enhanced UI**: Side-by-side layout with text analysis and visual charts
 
 ## 📝 License
 
