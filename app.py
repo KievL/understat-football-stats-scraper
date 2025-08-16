@@ -185,6 +185,7 @@ def extract_team_shots_data(html_content):
                 shots = int(player.get('shots', 0))
                 if shots > 0:
                     players_with_shots.append({
+                        'id': player.get('id', 'N/A'),
                         'name': player.get('player_name', 'N/A'),
                         'shots': shots,
                         'goals': int(player.get('goals', 0)),
@@ -211,7 +212,9 @@ def extract_team_shots_data(html_content):
         result += f"📊 Ordenação: Média de chutes por jogo (maior → menor)\n\n"
         
         for i, player in enumerate(players_with_shots, 1):
+            player_link = f"https://understat.com/player/{player['id']}" if player['id'] != 'N/A' else "N/A"
             result += f"{i:2d}. {player['name']}\n"
+            result += f"    • Link: {player_link}\n"
             result += f"    • Posição: {player['position']}\n"
             result += f"    • Chutes: {player['shots']}\n"
             result += f"    • Gols: {player['goals']}\n"
