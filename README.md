@@ -1,120 +1,120 @@
-# 🎯 Análise de Estatísticas - Understat
+# 🎯 Statistics Analysis - Understat
 
-Aplicação web para análise de estatísticas de jogadores e times do Understat, extraindo dados de chutes, gols e xG.
+Web application for analyzing player and team statistics from Understat, extracting shot, goal, and xG data.
 
-## 🚀 Funcionalidades
+## 🚀 Features
 
-### 👤 Análise de Jogadores
-- Extrai dados das últimas N partidas de qualquer jogador
-- Mostra chutes, gols e xG por partida
-- Calcula médias e estatísticas gerais
+### 👤 Player Analysis
+- Extracts data from the last N matches of any player
+- Shows shots, goals, and xG per match
+- Calculates averages and general statistics
 
-### 🏟️ Análise de Times
-- Lista todos os jogadores do time ordenados por chutes
-- Mostra estatísticas individuais de cada jogador
-- Calcula totais e médias do time
+### 🏟️ Team Analysis
+- Lists all team players ordered by shots
+- Shows individual statistics for each player
+- Calculates team totals and averages
 
-## 🐳 Execução com Docker
+## 🐳 Running with Docker
 
-### Docker Compose (Recomendado)
+### Docker Compose (Recommended)
 
 ```bash
-# Construir e executar
+# Build and run
 docker-compose up --build
 
-# Executar em background
+# Run in background
 docker-compose up -d --build
 
-# Parar os containers
+# Stop containers
 docker-compose down
 ```
 
-### Docker apenas
+### Docker only
 
 ```bash
-# Construir a imagem
+# Build image
 docker build -t understat-analyzer .
 
-# Executar o container
+# Run container
 docker run -p 7860:7860 understat-analyzer
 ```
 
-## 🌐 Acesso
+## 🌐 Access
 
-- **Aplicação:** http://localhost:7860
+- **Application:** http://localhost:7860
 
-## 📋 Exemplos de URLs
+## 📋 Example URLs
 
-### Jogadores
+### Players
 - **Raphinha:** https://understat.com/player/8026
 - **Vini Jr:** https://understat.com/player/12294
 - **Haaland:** https://understat.com/player/4180
 - **Mbappé:** https://understat.com/player/3187
 
-### Times
+### Teams
 - **Real Madrid:** https://understat.com/team/Real_Madrid/2023
 - **Barcelona:** https://understat.com/team/Barcelona/2023
 - **Man City:** https://understat.com/team/Manchester_City/2023
 - **PSG:** https://understat.com/team/Paris_Saint_Germain/2023
 
-## 💻 Execução Local (Sem Docker)
+## 💻 Local Execution (Without Docker)
 
 ```bash
-# Instalar dependências
+# Install dependencies
 pip install -r requirements.txt
 
-# Executar aplicação
+# Run application
 python app.py
 ```
 
-## 📁 Estrutura do Projeto
+## 📁 Project Structure
 
 ```
-├── app.py                 # Interface Gradio principal
-├── requirements.txt       # Dependências Python
-├── Dockerfile            # Configuração Docker
-├── docker-compose.yml    # Orquestração Docker
-├── .dockerignore        # Arquivos ignorados pelo Docker
-└── README.md            # Documentação
+├── app.py                 # Main Gradio interface
+├── requirements.txt       # Python dependencies
+├── Dockerfile            # Docker configuration
+├── docker-compose.yml    # Docker orchestration
+├── .dockerignore        # Files ignored by Docker
+└── README.md            # Documentation
 ```
 
-## 🔧 Tecnologias
+## 🔧 Technologies
 
 - **Python 3.10**
-- **Gradio** - Interface web
-- **Requests** - Requisições HTTP
-- **BeautifulSoup** - Parseamento HTML
-- **Docker** - Containerização
+- **Gradio** - Web interface
+- **Requests** - HTTP requests
+- **BeautifulSoup** - HTML parsing
+- **Docker** - Containerization
 
-## 📊 Dados Extraídos
+## 📊 Extracted Data
 
-### Para Jogadores
-- Chutes por partida
-- Gols marcados
+### For Players
+- Shots per match
+- Goals scored
 - Expected Goals (xG)
-- Médias por partida
+- Averages per match
 
-### Para Times
-- Ranking de jogadores por chutes
-- Estatísticas individuais
-- Totais do time
-- Médias por jogador
+### For Teams
+- Player ranking by shots
+- Individual statistics
+- Team totals
+- Averages per player
 
-## 🛠️ Desenvolvimento
+## 🛠️ Development
 
 ```bash
-# Clonar repositório
+# Clone repository
 git clone <repository-url>
 cd bet-agent
 
-# Executar com Docker
+# Run with Docker
 docker-compose up --build
 
-# Ou executar localmente
+# Or run locally
 pip install -r requirements.txt
 python app.py
 ```
 
-## 📝 Licença
+## 📝 License
 
-Este projeto é para fins educacionais e de análise de dados esportivos.
+This project is for educational and sports data analysis purposes.
